@@ -185,7 +185,7 @@ const CHART_LABELS = ["Q1 24", "Q2 24", "Q3 24", "Q4 24", "Q1 25", "Q2 25"];
 // ─── Component ───────────────────────────────────────────────────────────────
 export default function NarrativesPage() {
   const [selected, setSelected] = useState(0);
-  const { accentColor, accentColorLight, colors } = useThemeContext();
+  const { accentColor, colors } = useThemeContext();
 
   const narr = NARRATIVES[selected];
 
