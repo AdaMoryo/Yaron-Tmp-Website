@@ -89,6 +89,7 @@ export default function MetricsRow({ metrics }: MetricsRowProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(
     defaultIndex >= 0 ? defaultIndex : metrics.length - 1
   );
+  const [isClosing, setIsClosing] = useState(false);
 
   const shades = useMemo(
     () => generateShades(accentColor, metrics),
@@ -113,11 +114,20 @@ export default function MetricsRow({ metrics }: MetricsRowProps) {
   }, [visibleIndex]);
 
   function handleCardClick(i: number) {
-    setActiveIndex((prev) => (prev === i ? null : i));
+    if (isClosing) return; // Don't interrupt an ongoing close animation
+    if (activeIndex === i) {
+      handleClose();
+    } else {
+      setActiveIndex(i);
+    }
   }
 
   function handleClose() {
-    setActiveIndex(null);
+    setIsClosing(true);
+    setTimeout(() => {
+      setActiveIndex(null);
+      setIsClosing(false);
+    }, 200);
   }
 
   const visibleMetric = visibleIndex !== null ? metrics[visibleIndex] : null;
@@ -154,7 +164,7 @@ export default function MetricsRow({ metrics }: MetricsRowProps) {
       {/* Speech bubble below the metrics */}
       {visibleMetric && visibleColor && arrowLeft !== null && (
         <div
-          className={`metric-speech-bubble${(visibleMetric.priority === "low" || visibleMetric.highlight) ? " metric-speech-light" : ""}`}
+          className={`metric-speech-bubble${(visibleMetric.priority === "low" || visibleMetric.highlight) ? " metric-speech-light" : ""}${isClosing ? " metric-speech-closing" : ""}`}
           style={{
             background: visibleColor,
             borderColor: visibleMetric.highlight ? accentColor : undefined,

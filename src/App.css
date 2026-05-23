@@ -348,6 +348,21 @@
   }
 }
 
+@keyframes speechBubbleOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.metric-speech-bubble.metric-speech-closing {
+  animation: speechBubbleOut 0.2s ease-in forwards;
+}
+
 /* Grid layout */
 .grid-2col {
   display: grid;
